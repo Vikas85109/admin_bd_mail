@@ -1,100 +1,141 @@
-import { Users, UserCheck, UserX, Mail, Globe, Server } from 'lucide-react'
-import { emailAccounts, domains, servers } from '../data/mockData'
+import React, { useEffect, useState } from 'react';
+import { Server, Globe, Mail, Inbox, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import api from '../api/axios';
+import { useSocket } from '../hooks/useSocket';
 
-const avatarColors = ['blue', 'green', 'purple', 'orange', 'red']
+export default function Dashboard() {
+  const [stats, setStats] = useState({ servers: 0, domains: 0, accounts: 0, emails: 0 });
+  const [recentLogs, setRecentLogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+  const { joinDashboard, onSyncStatus, connected } = useSocket();
 
-function Dashboard() {
-  const totalUsers = emailAccounts.length
-  const activeUsers = emailAccounts.filter(e => e.status === 'Active').length
-  const suspendedUsers = totalUsers - activeUsers
+  useEffect(() => {
+    fetchData();
+    joinDashboard();
+  }, []);
+
+  useEffect(() => {
+    const cleanup = onSyncStatus(() => {
+      fetchData();
+    });
+    return cleanup;
+  }, [onSyncStatus]);
+
+  const fetchData = async () => {
+    try {
+      const [serversRes, domainsRes, accountsRes, logsRes] = await Promise.all([
+        api.get('/servers'),
+        api.get('/domains'),
+        api.get('/email-accounts'),
+        api.get('/sync-logs')
+      ]);
+
+      const totalEmails = accountsRes.data.reduce((sum, a) => sum + (a.email_count || 0), 0);
+
+      setStats({
+        servers: serversRes.data.length,
+        domains: domainsRes.data.length,
+        accounts: accountsRes.data.length,
+        emails: totalEmails
+      });
+
+      setRecentLogs(logsRes.data.slice(0, 10));
+    } catch (err) {
+      console.error('Dashboard fetch error:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <>
+        <div className="header"><h2>Dashboard</h2></div>
+        <div className="page-content"><p>Loading...</p></div>
+      </>
+    );
+  }
 
   return (
-    <div>
-      <div className="page-header">
+    <>
+      <div className="header">
         <h2>Dashboard</h2>
-        <p>Welcome to FileShare Admin Panel</p>
-      </div>
-
-      <div className="stats-grid">
-        <div className="stat-card">
-          <div>
-            <div className="stat-label">Total Users</div>
-            <div className="stat-value">{totalUsers}</div>
-          </div>
-          <div className="stat-icon blue"><Users size={24} /></div>
-        </div>
-        <div className="stat-card">
-          <div>
-            <div className="stat-label">Active Users</div>
-            <div className="stat-value">{activeUsers}</div>
-          </div>
-          <div className="stat-icon green"><UserCheck size={24} /></div>
-        </div>
-        <div className="stat-card">
-          <div>
-            <div className="stat-label">Suspended Users</div>
-            <div className="stat-value">{suspendedUsers}</div>
-          </div>
-          <div className="stat-icon red"><UserX size={24} /></div>
-        </div>
-        <div className="stat-card">
-          <div>
-            <div className="stat-label">Total Domains</div>
-            <div className="stat-value">{domains.length}</div>
-          </div>
-          <div className="stat-icon purple"><Globe size={24} /></div>
-        </div>
-        <div className="stat-card">
-          <div>
-            <div className="stat-label">Mail Servers</div>
-            <div className="stat-value">{servers.length}</div>
-          </div>
-          <div className="stat-icon orange"><Server size={24} /></div>
+        <div className="sync-indicator">
+          <span className="dot" style={{ background: connected ? '#22c55e' : '#ef4444' }}></span>
+          {connected ? 'Live' : 'Disconnected'}
         </div>
       </div>
-
-      <div className="card">
-        <div className="card-header">
-          <h3>Email Accounts</h3>
-          <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-            Showing {emailAccounts.length} accounts
-          </span>
+      <div className="page-content">
+        <div className="stats-grid">
+          <div className="stat-card" onClick={() => navigate('/servers')} style={{ cursor: 'pointer' }}>
+            <div className="stat-icon blue"><Server size={24} /></div>
+            <div className="stat-info">
+              <h4>{stats.servers}</h4>
+              <p>Mail Servers</p>
+            </div>
+          </div>
+          <div className="stat-card" onClick={() => navigate('/domains')} style={{ cursor: 'pointer' }}>
+            <div className="stat-icon green"><Globe size={24} /></div>
+            <div className="stat-info">
+              <h4>{stats.domains}</h4>
+              <p>Domains</p>
+            </div>
+          </div>
+          <div className="stat-card" onClick={() => navigate('/email-accounts')} style={{ cursor: 'pointer' }}>
+            <div className="stat-icon purple"><Mail size={24} /></div>
+            <div className="stat-info">
+              <h4>{stats.accounts}</h4>
+              <p>Email Accounts</p>
+            </div>
+          </div>
+          <div className="stat-card" onClick={() => navigate('/inbox')} style={{ cursor: 'pointer' }}>
+            <div className="stat-icon orange"><Inbox size={24} /></div>
+            <div className="stat-info">
+              <h4>{stats.emails}</h4>
+              <p>Total Emails</p>
+            </div>
+          </div>
         </div>
-        <div className="card-body">
+
+        <div className="card">
+          <div className="card-header">
+            <h3>Recent Sync Activity</h3>
+            <button className="btn btn-sm btn-outline" onClick={() => navigate('/sync-logs')}>
+              View All <ArrowRight size={14} />
+            </button>
+          </div>
           <table className="data-table">
             <thead>
               <tr>
-                <th>#</th>
-                <th>Account</th>
+                <th>Email Account</th>
                 <th>Status</th>
-                <th>Joined</th>
+                <th>Emails Fetched</th>
+                <th>Time</th>
               </tr>
             </thead>
             <tbody>
-              {emailAccounts.map((account, i) => (
-                <tr key={account.id}>
-                  <td style={{ width: 50, color: 'var(--text-muted)' }}>{i + 1}</td>
-                  <td>
-                    <div className="user-info">
-                      <div className={`avatar ${avatarColors[i % avatarColors.length]}`}>
-                        {account.avatar}
-                      </div>
-                      <div className="user-details">
-                        <div className="name">{account.name}</div>
-                        <div className="email">{account.email}</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span className={`badge ${account.status.toLowerCase()}`}>{account.status}</span></td>
-                  <td style={{ color: 'var(--text-secondary)', fontSize: '13px' }}>Joined: {account.joined}</td>
-                </tr>
-              ))}
+              {recentLogs.length === 0 ? (
+                <tr><td colSpan="4" style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>No sync activity yet</td></tr>
+              ) : (
+                recentLogs.map((log) => (
+                  <tr key={log.id}>
+                    <td>{log.email_address}</td>
+                    <td>
+                      <span className={`badge badge-${log.status === 'success' ? 'success' : log.status === 'failed' ? 'danger' : 'warning'}`}>
+                        {log.status}
+                      </span>
+                    </td>
+                    <td>{log.emails_fetched}</td>
+                    <td>{new Date(log.started_at).toLocaleString()}</td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
       </div>
-    </div>
-  )
+    </>
+  );
 }
-
-export default Dashboard
