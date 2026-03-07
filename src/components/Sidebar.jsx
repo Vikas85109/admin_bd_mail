@@ -14,7 +14,6 @@ import {
   HiOutlineAdjustments,
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
-  HiOutlineMail,
 } from "react-icons/hi";
 
 const sections = [
@@ -74,12 +73,10 @@ export default function Sidebar() {
         {!collapsed ? (
           <div className="flex items-center justify-between w-full">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 bg-[#E42527] rounded-lg flex items-center justify-center">
-                <HiOutlineMail className="text-white text-lg" />
-              </div>
+              <img src="/logo.png" alt="BD Digital" className="w-8 h-8 object-contain" />
               <div className="leading-tight">
-                <span className="text-[13px] font-bold text-[#1F2937] tracking-tight">Zoho Mail</span>
-                <p className="text-[10px] text-gray-400 -mt-0.5">Admin Console</p>
+                <span className="text-[13px] font-bold text-[#1F2937] tracking-tight">BD Digital</span>
+                <p className="text-[10px] text-gray-400 -mt-0.5">Mail Admin</p>
               </div>
             </div>
             <button onClick={toggleSidebar} className="p-1 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors">
@@ -88,9 +85,7 @@ export default function Sidebar() {
           </div>
         ) : (
           <div className="flex flex-col items-center w-full gap-1">
-            <div className="w-8 h-8 bg-[#E42527] rounded-lg flex items-center justify-center">
-              <HiOutlineMail className="text-white text-lg" />
-            </div>
+            <img src="/logo.png" alt="BD Digital" className="w-8 h-8 object-contain" />
             <button onClick={toggleSidebar} className="p-0.5 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors">
               <HiOutlineChevronRight className="text-xs" />
             </button>
@@ -120,7 +115,7 @@ export default function Sidebar() {
                     collapsed ? "px-2 py-2 justify-center" : "px-3 py-[7px]"
                   } ${
                     isActive
-                      ? "bg-[#EEF2FF] text-[#4338CA] font-medium"
+                      ? "bg-[#FEF3C7] text-[#D4941A] font-medium"
                       : "text-[#6B7280] hover:bg-gray-50 hover:text-[#374151]"
                   }`
                 }
@@ -128,15 +123,15 @@ export default function Sidebar() {
                 {({ isActive }) => (
                   <>
                     {isActive && (
-                      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-[#4338CA] rounded-r-full" />
+                      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-[#D4941A] rounded-r-full" />
                     )}
-                    <item.icon className={`text-[17px] flex-shrink-0 ${isActive ? "text-[#4338CA]" : ""}`} />
+                    <item.icon className={`text-[17px] flex-shrink-0 ${isActive ? "text-[#D4941A]" : ""}`} />
                     {!collapsed && (
                       <span className="text-[13px] whitespace-nowrap flex-1">{item.label}</span>
                     )}
                     {!collapsed && item.badge && badgeCounts[item.badge] !== undefined && (
                       <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${
-                        isActive ? "bg-[#4338CA]/10 text-[#4338CA]" : "bg-gray-100 text-gray-500"
+                        isActive ? "bg-[#D4941A]/10 text-[#D4941A]" : "bg-gray-100 text-gray-500"
                       }`}>
                         {badgeCounts[item.badge]}
                       </span>
