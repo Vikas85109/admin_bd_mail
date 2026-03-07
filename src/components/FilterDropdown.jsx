@@ -37,7 +37,7 @@ export default function FilterDropdown({ options, onSelect, selected }) {
               key={opt}
               onClick={() => { onSelect(opt); setOpen(false); }}
               className={`w-full text-left px-3 py-2 text-[12px] hover:bg-[#F9FAFB] transition-colors ${
-                selected === opt ? "text-[#4338CA] bg-[#EEF2FF]" : "text-[#374151]"
+                selected === opt ? "text-[#D4941A] bg-[#FEF3C7]" : "text-[#374151]"
               }`}
             >
               {opt}

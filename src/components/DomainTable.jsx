@@ -57,7 +57,7 @@ export default function DomainTable() {
         </span>
         <button
           onClick={() => { setShowAdd(!showAdd); setError(""); }}
-          className="flex items-center gap-1.5 px-3.5 py-[7px] bg-[#4338CA] text-white rounded-md text-[12px] font-medium hover:bg-[#3730A3] transition-colors"
+          className="flex items-center gap-1.5 px-3.5 py-[7px] bg-[#D4941A] text-white rounded-md text-[12px] font-medium hover:bg-[#B87D15] transition-colors"
         >
           <HiOutlinePlus className="text-sm" /> Add Domain
         </button>
@@ -76,10 +76,10 @@ export default function DomainTable() {
             placeholder="Enter domain name (e.g., example.com)"
             value={newDomain}
             onChange={(e) => setNewDomain(e.target.value)}
-            className="flex-1 px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+            className="flex-1 px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#D4941A]"
             onKeyDown={(e) => e.key === "Enter" && handleAdd()}
           />
-          <button onClick={handleAdd} className="px-3.5 py-2 bg-[#4338CA] text-white rounded-md text-[12px] font-medium hover:bg-[#3730A3]">Add</button>
+          <button onClick={handleAdd} className="px-3.5 py-2 bg-[#D4941A] text-white rounded-md text-[12px] font-medium hover:bg-[#B87D15]">Add</button>
           <button onClick={() => { setShowAdd(false); setError(""); }} className="px-3.5 py-2 bg-gray-100 text-[#374151] rounded-md text-[12px] hover:bg-gray-200">Cancel</button>
         </div>
       )}

@@ -124,7 +124,7 @@ export default function UsersTable() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => { setShowAddModal(true); setAddError(""); }}
-            className="flex items-center gap-1.5 px-3.5 py-[7px] bg-[#4338CA] text-white rounded-md text-[12px] font-medium hover:bg-[#3730A3] transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-[7px] bg-[#D4941A] text-white rounded-md text-[12px] font-medium hover:bg-[#B87D15] transition-colors"
           >
             <HiOutlinePlus className="text-sm" /> Add User
           </button>
@@ -152,7 +152,7 @@ export default function UsersTable() {
             <select
               value={selectedDomain}
               onChange={(e) => { setSelectedDomain(e.target.value); setPage(1); }}
-              className="px-2.5 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+              className="px-2.5 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] focus:outline-none focus:ring-1 focus:ring-[#D4941A]"
             >
               <option value="">All Domains</option>
               {domains.map((d) => (
@@ -167,7 +167,7 @@ export default function UsersTable() {
               placeholder="Search users..."
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-              className="pl-8 pr-3 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] w-52 focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+              className="pl-8 pr-3 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] w-52 focus:outline-none focus:ring-1 focus:ring-[#D4941A]"
             />
           </div>
         </div>
@@ -191,13 +191,13 @@ export default function UsersTable() {
                 <input
                   type="text" placeholder="Full Name *"
                   value={newUser.name} onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#D4941A]"
                 />
                 <div>
                   <input
                     type="email" placeholder="Email Address *"
                     value={newUser.email} onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+                    className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#D4941A]"
                   />
                   <p className="text-[11px] text-gray-400 mt-1">
                     Available: {domains.map((d) => d.name).join(", ")}
@@ -206,16 +206,16 @@ export default function UsersTable() {
                 <input
                   type="text" placeholder="Phone Number"
                   value={newUser.phone} onChange={(e) => setNewUser({ ...newUser, phone: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#D4941A]"
                 />
                 <input
                   type="text" placeholder="Location"
                   value={newUser.location} onChange={(e) => setNewUser({ ...newUser, location: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#D4941A]"
                 />
                 <select
                   value={newUser.role} onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#D4941A]"
                 >
                   <option value="user">User</option>
                   <option value="admin">Administrator</option>
@@ -226,7 +226,7 @@ export default function UsersTable() {
             </div>
             <div className="flex justify-end gap-2 px-5 py-4 border-t border-[#F3F4F6]">
               <button onClick={() => setShowAddModal(false)} className="px-4 py-2 bg-gray-100 text-[#374151] rounded-md text-[12px] hover:bg-gray-200">Cancel</button>
-              <button onClick={handleAddUser} className="px-4 py-2 bg-[#4338CA] text-white rounded-md text-[12px] font-medium hover:bg-[#3730A3]">Add User</button>
+              <button onClick={handleAddUser} className="px-4 py-2 bg-[#D4941A] text-white rounded-md text-[12px] font-medium hover:bg-[#B87D15]">Add User</button>
             </div>
           </div>
         </div>
@@ -282,7 +282,7 @@ export default function UsersTable() {
               <HiOutlineChevronLeft className="text-sm" />
             </button>
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-              <button key={p} onClick={() => setPage(p)} className={`w-7 h-7 rounded text-[11px] font-medium transition-colors ${currentPage === p ? "bg-[#4338CA] text-white" : "hover:bg-gray-200 text-[#374151]"}`}>
+              <button key={p} onClick={() => setPage(p)} className={`w-7 h-7 rounded text-[11px] font-medium transition-colors ${currentPage === p ? "bg-[#D4941A] text-white" : "hover:bg-gray-200 text-[#374151]"}`}>
                 {p}
               </button>
             ))}

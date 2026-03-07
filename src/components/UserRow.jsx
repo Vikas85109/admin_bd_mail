@@ -15,7 +15,7 @@ const roleLabels = {
 };
 
 const avatarColors = [
-  "bg-[#EEF2FF] text-[#4338CA]", "bg-purple-50 text-purple-600", "bg-green-50 text-green-600", "bg-amber-50 text-amber-600",
+  "bg-[#FEF3C7] text-[#D4941A]", "bg-purple-50 text-purple-600", "bg-green-50 text-green-600", "bg-amber-50 text-amber-600",
   "bg-pink-50 text-pink-600", "bg-cyan-50 text-cyan-600", "bg-indigo-50 text-indigo-600", "bg-teal-50 text-teal-600",
 ];
 

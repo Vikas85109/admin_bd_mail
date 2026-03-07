@@ -16,7 +16,7 @@ const loginActivityData = [
   { name: "Sun", logins: 38 },
 ];
 
-const COLORS = ["#4338CA", "#7C3AED", "#06B6D4", "#F59E0B", "#EF4444", "#10B981"];
+const COLORS = ["#D4941A", "#7C3AED", "#06B6D4", "#F59E0B", "#EF4444", "#10B981"];
 
 const tooltipStyle = { borderRadius: "8px", border: "1px solid #E5E7EB", fontSize: "11px", boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)" };
 const tickStyle = { fontSize: 11, fill: "#9CA3AF" };
@@ -58,8 +58,8 @@ export default function Reports() {
               <YAxis tick={tickStyle} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(99,102,241,0.04)" }} />
               <Legend wrapperStyle={{ fontSize: "11px" }} />
-              <Bar dataKey="inbound" fill="#4338CA" radius={[3, 3, 0, 0]} barSize={18} />
-              <Bar dataKey="outbound" fill="#A5B4FC" radius={[3, 3, 0, 0]} barSize={18} />
+              <Bar dataKey="inbound" fill="#D4941A" radius={[3, 3, 0, 0]} barSize={18} />
+              <Bar dataKey="outbound" fill="#FCD34D" radius={[3, 3, 0, 0]} barSize={18} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -90,7 +90,7 @@ export default function Reports() {
               <XAxis dataKey="name" tick={tickStyle} axisLine={false} tickLine={false} />
               <YAxis tick={tickStyle} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={tooltipStyle} />
-              <Area type="monotone" dataKey="logins" stroke="#4338CA" fill="#EEF2FF" strokeWidth={2} />
+              <Area type="monotone" dataKey="logins" stroke="#D4941A" fill="#FEF3C7" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>

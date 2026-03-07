@@ -52,7 +52,7 @@ export default function Settings() {
                   <button
                     onClick={() => toggle(sIdx, setting.id)}
                     className={`relative w-10 h-[22px] rounded-full transition-colors ${
-                      setting.enabled ? "bg-[#4338CA]" : "bg-gray-300"
+                      setting.enabled ? "bg-[#D4941A]" : "bg-gray-300"
                     }`}
                   >
                     <span

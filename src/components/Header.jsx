@@ -96,7 +96,7 @@ export default function Header() {
           value={searchQuery}
           onChange={(e) => handleSearch(e.target.value)}
           onFocus={() => searchResults && setShowSearch(true)}
-          className="w-full pl-9 pr-4 py-[7px] bg-[#F9FAFB] border border-[#E5E7EB] rounded-lg text-[13px] text-[#374151] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#4338CA] focus:border-[#4338CA] focus:bg-white transition-all"
+          className="w-full pl-9 pr-4 py-[7px] bg-[#F9FAFB] border border-[#E5E7EB] rounded-lg text-[13px] text-[#374151] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#D4941A] focus:border-[#D4941A] focus:bg-white transition-all"
         />
         {showSearch && searchResults && (
           <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-lg shadow-xl border border-[#E5E7EB] py-1 z-50 max-h-80 overflow-y-auto">
@@ -177,7 +177,7 @@ export default function Header() {
         <div className="w-px h-6 bg-[#E5E7EB] mx-2" />
         <div className="relative">
           <button onClick={() => setShowDropdown(!showDropdown)} className="flex items-center gap-2 py-1 px-2 rounded-lg hover:bg-[#F9FAFB] transition-colors">
-            <div className="w-7 h-7 bg-gradient-to-br from-[#4338CA] to-[#6366F1] rounded-full flex items-center justify-center text-white text-[11px] font-semibold">
+            <div className="w-7 h-7 bg-gradient-to-br from-[#D4941A] to-[#E5A623] rounded-full flex items-center justify-center text-white text-[11px] font-semibold">
               AK
             </div>
             <div className="hidden sm:block text-left">
