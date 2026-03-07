@@ -19,11 +19,11 @@ export default function App() {
 
   return (
     <Router>
-      <div className="flex min-h-screen bg-[#F8FAFC]">
+      <div className="flex min-h-screen bg-[#F3F4F6]">
         <Sidebar />
-        <div className={`flex-1 transition-all duration-300 ${collapsed ? "ml-16" : "ml-60"}`}>
+        <div className={`flex-1 transition-all duration-200 ${collapsed ? "ml-[60px]" : "ml-[240px]"}`}>
           <Header />
-          <main className="p-6">
+          <main className="p-5">
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/organization" element={<Organization />} />

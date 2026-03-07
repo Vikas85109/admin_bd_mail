@@ -16,10 +16,10 @@ const loginActivityData = [
   { name: "Sun", logins: 38 },
 ];
 
-const COLORS = ["#2563EB", "#7C3AED", "#06B6D4", "#F59E0B", "#EF4444", "#10B981"];
+const COLORS = ["#4338CA", "#7C3AED", "#06B6D4", "#F59E0B", "#EF4444", "#10B981"];
 
-const tooltipStyle = { borderRadius: "8px", border: "1px solid #E5E7EB", fontSize: "12px" };
-const tickStyle = { fontSize: 12, fill: "#9CA3AF" };
+const tooltipStyle = { borderRadius: "8px", border: "1px solid #E5E7EB", fontSize: "11px", boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)" };
+const tickStyle = { fontSize: 11, fill: "#9CA3AF" };
 
 export default function Reports() {
   const logs = useStore((s) => s.logs);
@@ -28,7 +28,6 @@ export default function Reports() {
 
   const storageData = getStorageByDomain(users, domains);
 
-  // Compute email traffic from user count per domain
   const emailTrafficData = domains
     .filter((d) => d.status === "verified")
     .map((d) => {
@@ -36,7 +35,6 @@ export default function Reports() {
       return { name: d.name, inbound: userCount * 280, outbound: userCount * 220 };
     });
 
-  // Security alerts from logs
   const securityLogs = logs.filter((l) => l.module === "Security");
   const alertsByMonth = {};
   securityLogs.forEach((l) => {
@@ -50,33 +48,28 @@ export default function Reports() {
 
   return (
     <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-[#374151]">Reports</h1>
-        <p className="text-sm text-gray-500 mt-1">Analytics and usage reports - data synced from store</p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-5">
-          <h3 className="text-sm font-semibold text-[#374151] mb-4">Email Traffic by Domain</h3>
-          <ResponsiveContainer width="100%" height={250}>
-            <BarChart data={emailTrafficData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-              <XAxis dataKey="name" tick={tickStyle} />
-              <YAxis tick={tickStyle} />
-              <Tooltip contentStyle={tooltipStyle} />
-              <Legend wrapperStyle={{ fontSize: "12px" }} />
-              <Bar dataKey="inbound" fill="#2563EB" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="outbound" fill="#93C5FD" radius={[4, 4, 0, 0]} />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="bg-white rounded-lg border border-[#E5E7EB] p-5">
+          <h3 className="text-[13px] font-semibold text-[#1F2937] mb-4">Email Traffic by Domain</h3>
+          <ResponsiveContainer width="100%" height={240}>
+            <BarChart data={emailTrafficData} barGap={2}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" vertical={false} />
+              <XAxis dataKey="name" tick={tickStyle} axisLine={false} tickLine={false} />
+              <YAxis tick={tickStyle} axisLine={false} tickLine={false} />
+              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(99,102,241,0.04)" }} />
+              <Legend wrapperStyle={{ fontSize: "11px" }} />
+              <Bar dataKey="inbound" fill="#4338CA" radius={[3, 3, 0, 0]} barSize={18} />
+              <Bar dataKey="outbound" fill="#A5B4FC" radius={[3, 3, 0, 0]} barSize={18} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-5">
-          <h3 className="text-sm font-semibold text-[#374151] mb-4">Storage Usage by Domain (GB)</h3>
+        <div className="bg-white rounded-lg border border-[#E5E7EB] p-5">
+          <h3 className="text-[13px] font-semibold text-[#1F2937] mb-4">Storage Usage by Domain (MB)</h3>
           {storageData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={250}>
+            <ResponsiveContainer width="100%" height={240}>
               <PieChart>
-                <Pie data={storageData} cx="50%" cy="50%" innerRadius={60} outerRadius={90} dataKey="value" label={({ name, value }) => `${name}: ${value}GB`} labelLine={false}>
+                <Pie data={storageData} cx="50%" cy="50%" innerRadius={55} outerRadius={85} dataKey="value" label={({ name, value }) => `${name}: ${value}MB`} labelLine={false}>
                   {storageData.map((_, i) => (
                     <Cell key={i} fill={COLORS[i % COLORS.length]} />
                   ))}
@@ -85,32 +78,32 @@ export default function Reports() {
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-[250px] flex items-center justify-center text-sm text-gray-400">No verified domains with users</div>
+            <div className="h-[240px] flex items-center justify-center text-[12px] text-gray-400">No verified domains with users</div>
           )}
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-5">
-          <h3 className="text-sm font-semibold text-[#374151] mb-4">Login Activity</h3>
-          <ResponsiveContainer width="100%" height={250}>
+        <div className="bg-white rounded-lg border border-[#E5E7EB] p-5">
+          <h3 className="text-[13px] font-semibold text-[#1F2937] mb-4">Login Activity</h3>
+          <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={loginActivityData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-              <XAxis dataKey="name" tick={tickStyle} />
-              <YAxis tick={tickStyle} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" vertical={false} />
+              <XAxis dataKey="name" tick={tickStyle} axisLine={false} tickLine={false} />
+              <YAxis tick={tickStyle} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={tooltipStyle} />
-              <Area type="monotone" dataKey="logins" stroke="#2563EB" fill="#DBEAFE" strokeWidth={2} />
+              <Area type="monotone" dataKey="logins" stroke="#4338CA" fill="#EEF2FF" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-5">
-          <h3 className="text-sm font-semibold text-[#374151] mb-4">Security Events (from Logs)</h3>
-          <ResponsiveContainer width="100%" height={250}>
+        <div className="bg-white rounded-lg border border-[#E5E7EB] p-5">
+          <h3 className="text-[13px] font-semibold text-[#1F2937] mb-4">Security Events (from Logs)</h3>
+          <ResponsiveContainer width="100%" height={240}>
             <LineChart data={securityAlertData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-              <XAxis dataKey="name" tick={tickStyle} />
-              <YAxis tick={tickStyle} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" vertical={false} />
+              <XAxis dataKey="name" tick={tickStyle} axisLine={false} tickLine={false} />
+              <YAxis tick={tickStyle} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={tooltipStyle} />
-              <Line type="monotone" dataKey="alerts" stroke="#EF4444" strokeWidth={2} dot={{ fill: "#EF4444", r: 4 }} />
+              <Line type="monotone" dataKey="alerts" stroke="#EF4444" strokeWidth={2} dot={{ fill: "#EF4444", r: 3 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>

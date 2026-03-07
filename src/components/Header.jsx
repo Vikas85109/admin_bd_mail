@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import useStore, { globalSearch } from "../store/useStore";
 import {
   HiOutlineSearch,
@@ -14,6 +14,20 @@ import {
   HiOutlineDocumentText,
 } from "react-icons/hi";
 
+const pageTitles = {
+  "/": "Dashboard",
+  "/organization": "Organization",
+  "/domains": "Domains",
+  "/users": "Users",
+  "/groups": "Groups",
+  "/mail-settings": "Mail Settings",
+  "/security": "Security & Compliance",
+  "/migration": "Data Migration",
+  "/logs": "Logs",
+  "/reports": "Reports",
+  "/settings": "Settings",
+};
+
 export default function Header() {
   const [showDropdown, setShowDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -24,10 +38,12 @@ export default function Header() {
   const groups = useStore((s) => s.groups);
   const logs = useStore((s) => s.logs);
   const navigate = useNavigate();
+  const location = useLocation();
   const searchRef = useRef(null);
   const debounceRef = useRef(null);
 
   const recentLogCount = Math.min(logs.filter((l) => l.datetime.startsWith("Today")).length, 9);
+  const currentPage = pageTitles[location.pathname] || "Dashboard";
 
   const handleSearch = useCallback(
     (query) => {
@@ -64,64 +80,79 @@ export default function Header() {
   };
 
   return (
-    <header className="h-16 bg-white border-b border-[#E5E7EB] flex items-center justify-between px-6 sticky top-0 z-40">
-      <div className="relative w-96" ref={searchRef}>
-        <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+    <header className="h-14 bg-white border-b border-[#E5E7EB] flex items-center justify-between px-6 sticky top-0 z-40">
+      <div className="flex items-center gap-3">
+        <div>
+          <h1 className="text-[15px] font-semibold text-[#1F2937] leading-tight">{currentPage}</h1>
+          <p className="text-[11px] text-gray-400">Admin Console / {currentPage}</p>
+        </div>
+      </div>
+
+      <div className="relative w-80" ref={searchRef}>
+        <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
         <input
           type="text"
           placeholder="Search users, domains, groups..."
           value={searchQuery}
           onChange={(e) => handleSearch(e.target.value)}
           onFocus={() => searchResults && setShowSearch(true)}
-          className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-[#E5E7EB] rounded-lg text-sm text-[#374151] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="w-full pl-9 pr-4 py-[7px] bg-[#F9FAFB] border border-[#E5E7EB] rounded-lg text-[13px] text-[#374151] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#4338CA] focus:border-[#4338CA] focus:bg-white transition-all"
         />
         {showSearch && searchResults && (
-          <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-lg shadow-lg border border-[#E5E7EB] py-2 z-50 max-h-80 overflow-y-auto">
+          <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-lg shadow-xl border border-[#E5E7EB] py-1 z-50 max-h-80 overflow-y-auto">
             {searchResults.users.length > 0 && (
               <div>
-                <p className="px-4 py-1 text-xs font-semibold text-gray-400 uppercase">Users</p>
+                <p className="px-3 py-1.5 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Users</p>
                 {searchResults.users.map((u) => (
-                  <button key={u.id} onClick={() => navigateTo("/users")} className="flex items-center gap-3 w-full px-4 py-2 hover:bg-gray-50 text-left">
-                    <HiOutlineUser className="text-gray-400" />
+                  <button key={u.id} onClick={() => navigateTo("/users")} className="flex items-center gap-2.5 w-full px-3 py-2 hover:bg-[#F9FAFB] text-left transition-colors">
+                    <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
+                      <HiOutlineUser className="text-blue-600 text-xs" />
+                    </div>
                     <div>
-                      <p className="text-sm text-[#374151]">{u.name}</p>
-                      <p className="text-xs text-gray-400">{u.email}</p>
+                      <p className="text-[13px] text-[#374151]">{u.name}</p>
+                      <p className="text-[11px] text-gray-400">{u.email}</p>
                     </div>
                   </button>
                 ))}
               </div>
             )}
             {searchResults.domains.length > 0 && (
-              <div>
-                <p className="px-4 py-1 text-xs font-semibold text-gray-400 uppercase mt-1">Domains</p>
+              <div className="border-t border-[#F3F4F6]">
+                <p className="px-3 py-1.5 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Domains</p>
                 {searchResults.domains.map((d) => (
-                  <button key={d.id} onClick={() => navigateTo("/domains")} className="flex items-center gap-3 w-full px-4 py-2 hover:bg-gray-50 text-left">
-                    <HiOutlineGlobe className="text-gray-400" />
-                    <p className="text-sm text-[#374151]">{d.name}</p>
+                  <button key={d.id} onClick={() => navigateTo("/domains")} className="flex items-center gap-2.5 w-full px-3 py-2 hover:bg-[#F9FAFB] text-left transition-colors">
+                    <div className="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center">
+                      <HiOutlineGlobe className="text-purple-600 text-xs" />
+                    </div>
+                    <p className="text-[13px] text-[#374151]">{d.name}</p>
                   </button>
                 ))}
               </div>
             )}
             {searchResults.groups.length > 0 && (
-              <div>
-                <p className="px-4 py-1 text-xs font-semibold text-gray-400 uppercase mt-1">Groups</p>
+              <div className="border-t border-[#F3F4F6]">
+                <p className="px-3 py-1.5 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Groups</p>
                 {searchResults.groups.map((g) => (
-                  <button key={g.id} onClick={() => navigateTo("/groups")} className="flex items-center gap-3 w-full px-4 py-2 hover:bg-gray-50 text-left">
-                    <HiOutlineUserGroup className="text-gray-400" />
-                    <p className="text-sm text-[#374151]">{g.name}</p>
+                  <button key={g.id} onClick={() => navigateTo("/groups")} className="flex items-center gap-2.5 w-full px-3 py-2 hover:bg-[#F9FAFB] text-left transition-colors">
+                    <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                      <HiOutlineUserGroup className="text-green-600 text-xs" />
+                    </div>
+                    <p className="text-[13px] text-[#374151]">{g.name}</p>
                   </button>
                 ))}
               </div>
             )}
             {searchResults.logs.length > 0 && (
-              <div>
-                <p className="px-4 py-1 text-xs font-semibold text-gray-400 uppercase mt-1">Logs</p>
+              <div className="border-t border-[#F3F4F6]">
+                <p className="px-3 py-1.5 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Logs</p>
                 {searchResults.logs.map((l) => (
-                  <button key={l.id} onClick={() => navigateTo("/logs")} className="flex items-center gap-3 w-full px-4 py-2 hover:bg-gray-50 text-left">
-                    <HiOutlineDocumentText className="text-gray-400" />
+                  <button key={l.id} onClick={() => navigateTo("/logs")} className="flex items-center gap-2.5 w-full px-3 py-2 hover:bg-[#F9FAFB] text-left transition-colors">
+                    <div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center">
+                      <HiOutlineDocumentText className="text-orange-600 text-xs" />
+                    </div>
                     <div>
-                      <p className="text-sm text-[#374151]">{l.action}</p>
-                      <p className="text-xs text-gray-400">{l.admin} - {l.datetime}</p>
+                      <p className="text-[13px] text-[#374151]">{l.action}</p>
+                      <p className="text-[11px] text-gray-400">{l.admin} - {l.datetime}</p>
                     </div>
                   </button>
                 ))}
@@ -131,37 +162,47 @@ export default function Header() {
         )}
       </div>
 
-      <div className="flex items-center gap-4">
-        <button className="relative p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
-          <HiOutlineBell className="text-xl" />
+      <div className="flex items-center gap-1">
+        <button className="relative p-2 text-gray-400 hover:text-gray-600 hover:bg-[#F9FAFB] rounded-lg transition-colors">
+          <HiOutlineBell className="text-lg" />
           {recentLogCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-red-500 rounded-full flex items-center justify-center text-white text-[10px] font-bold px-1">
+            <span className="absolute top-1 right-1 min-w-[16px] h-4 bg-[#E42527] rounded-full flex items-center justify-center text-white text-[9px] font-bold px-0.5">
               {recentLogCount}
             </span>
           )}
         </button>
-        <button className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
-          <HiOutlineQuestionMarkCircle className="text-xl" />
+        <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-[#F9FAFB] rounded-lg transition-colors">
+          <HiOutlineQuestionMarkCircle className="text-lg" />
         </button>
+        <div className="w-px h-6 bg-[#E5E7EB] mx-2" />
         <div className="relative">
-          <button onClick={() => setShowDropdown(!showDropdown)} className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
-            <div className="w-8 h-8 bg-[#2563EB] rounded-full flex items-center justify-center text-white text-sm font-semibold">AK</div>
-            <span className="text-sm font-medium text-[#374151] hidden sm:block">Admin</span>
-            <HiOutlineChevronDown className="text-gray-400 text-sm" />
+          <button onClick={() => setShowDropdown(!showDropdown)} className="flex items-center gap-2 py-1 px-2 rounded-lg hover:bg-[#F9FAFB] transition-colors">
+            <div className="w-7 h-7 bg-gradient-to-br from-[#4338CA] to-[#6366F1] rounded-full flex items-center justify-center text-white text-[11px] font-semibold">
+              AK
+            </div>
+            <div className="hidden sm:block text-left">
+              <p className="text-[12px] font-medium text-[#374151] leading-tight">Admin</p>
+              <p className="text-[10px] text-gray-400 leading-tight">Super Admin</p>
+            </div>
+            <HiOutlineChevronDown className="text-gray-400 text-xs hidden sm:block" />
           </button>
           {showDropdown && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setShowDropdown(false)} />
-              <div className="absolute right-0 top-12 w-48 bg-white rounded-lg shadow-lg border border-[#E5E7EB] py-1 z-50">
-                <button className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-[#374151] hover:bg-gray-50 transition-colors">
-                  <HiOutlineUser className="text-gray-400" /> Profile
+              <div className="absolute right-0 top-11 w-52 bg-white rounded-lg shadow-xl border border-[#E5E7EB] py-1 z-50">
+                <div className="px-4 py-3 border-b border-[#F3F4F6]">
+                  <p className="text-[13px] font-medium text-[#374151]">Admin User</p>
+                  <p className="text-[11px] text-gray-400">admin@company.com</p>
+                </div>
+                <button className="flex items-center gap-2.5 w-full px-4 py-2.5 text-[13px] text-[#374151] hover:bg-[#F9FAFB] transition-colors">
+                  <HiOutlineUser className="text-gray-400" /> My Profile
                 </button>
-                <button onClick={() => { navigateTo("/settings"); setShowDropdown(false); }} className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-[#374151] hover:bg-gray-50 transition-colors">
+                <button onClick={() => { navigateTo("/settings"); setShowDropdown(false); }} className="flex items-center gap-2.5 w-full px-4 py-2.5 text-[13px] text-[#374151] hover:bg-[#F9FAFB] transition-colors">
                   <HiOutlineCog className="text-gray-400" /> Admin Settings
                 </button>
-                <div className="border-t border-[#E5E7EB] my-1" />
-                <button className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors">
-                  <HiOutlineLogout className="text-red-400" /> Logout
+                <div className="border-t border-[#F3F4F6] my-1" />
+                <button className="flex items-center gap-2.5 w-full px-4 py-2.5 text-[13px] text-red-600 hover:bg-red-50 transition-colors">
+                  <HiOutlineLogout className="text-red-400" /> Sign Out
                 </button>
               </div>
             </>

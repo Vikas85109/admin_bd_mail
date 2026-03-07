@@ -3,12 +3,12 @@ import useStore from "../store/useStore";
 import { HiOutlineSearch } from "react-icons/hi";
 
 const moduleColors = {
-  Users: "bg-blue-100 text-blue-700",
-  Domains: "bg-purple-100 text-purple-700",
-  Groups: "bg-green-100 text-green-700",
-  Security: "bg-red-100 text-red-700",
-  Settings: "bg-orange-100 text-orange-700",
-  Migration: "bg-cyan-100 text-cyan-700",
+  Users: "bg-blue-50 text-blue-600 border border-blue-200",
+  Domains: "bg-purple-50 text-purple-600 border border-purple-200",
+  Groups: "bg-green-50 text-green-600 border border-green-200",
+  Security: "bg-red-50 text-red-600 border border-red-200",
+  Settings: "bg-amber-50 text-amber-600 border border-amber-200",
+  Migration: "bg-cyan-50 text-cyan-600 border border-cyan-200",
 };
 
 export default function LogsTable() {
@@ -30,16 +30,15 @@ export default function LogsTable() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h2 className="text-lg font-semibold text-[#374151]">Admin Activity Logs</h2>
-          <p className="text-sm text-gray-500">{logs.length} log entries</p>
-        </div>
+      <div className="flex items-center justify-between mb-4">
+        <span className="text-[12px] text-gray-400 bg-white px-2.5 py-1 rounded-md border border-[#E5E7EB]">
+          {logs.length} log entries
+        </span>
         <div className="flex items-center gap-2">
           <select
             value={moduleFilter}
             onChange={(e) => setModuleFilter(e.target.value)}
-            className="px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-2.5 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
           >
             <option value="">All Modules</option>
             {allModules.map((m) => (
@@ -47,45 +46,45 @@ export default function LogsTable() {
             ))}
           </select>
           <div className="relative">
-            <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <HiOutlineSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
             <input
               type="text"
               placeholder="Search logs..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 border border-[#E5E7EB] rounded-lg text-sm w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="pl-8 pr-3 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] w-56 focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
             />
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-[#E5E7EB] overflow-hidden">
+      <div className="bg-white rounded-lg border border-[#E5E7EB] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-gray-50 border-b border-[#E5E7EB]">
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Admin Name</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Action</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Module</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">IP Address</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Date & Time</th>
+              <tr className="bg-[#F9FAFB] border-b border-[#E5E7EB]">
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Admin</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Action</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Module</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">IP Address</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Date & Time</th>
               </tr>
             </thead>
             <tbody>
               {filtered.length === 0 ? (
-                <tr><td colSpan={5} className="py-8 text-center text-sm text-gray-400">No logs found</td></tr>
+                <tr><td colSpan={5} className="py-8 text-center text-[12px] text-gray-400">No logs found</td></tr>
               ) : (
                 filtered.map((log) => (
-                  <tr key={log.id} className="border-b border-[#E5E7EB] hover:bg-blue-50/50 transition-colors">
-                    <td className="py-3 px-4"><span className="text-sm font-medium text-[#374151]">{log.admin}</span></td>
-                    <td className="py-3 px-4 text-sm text-gray-600">{log.action}</td>
-                    <td className="py-3 px-4">
-                      <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${moduleColors[log.module] || "bg-gray-100 text-gray-600"}`}>
+                  <tr key={log.id} className="border-b border-[#F3F4F6] hover:bg-[#F9FAFB] transition-colors">
+                    <td className="py-2.5 px-4"><span className="text-[12px] font-medium text-[#374151]">{log.admin}</span></td>
+                    <td className="py-2.5 px-4 text-[12px] text-gray-500">{log.action}</td>
+                    <td className="py-2.5 px-4">
+                      <span className={`inline-flex px-2 py-0.5 rounded-md text-[10px] font-medium ${moduleColors[log.module] || "bg-gray-50 text-gray-500 border border-gray-200"}`}>
                         {log.module}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-sm text-gray-500 font-mono">{log.ip}</td>
-                    <td className="py-3 px-4 text-sm text-gray-500">{log.datetime}</td>
+                    <td className="py-2.5 px-4 text-[12px] text-gray-500 font-mono">{log.ip}</td>
+                    <td className="py-2.5 px-4 text-[12px] text-gray-500">{log.datetime}</td>
                   </tr>
                 ))
               )}

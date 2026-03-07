@@ -17,18 +17,18 @@ export default function FilterDropdown({ options, onSelect, selected }) {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 px-3 py-2 bg-white border border-[#E5E7EB] rounded-lg text-sm text-[#374151] hover:bg-gray-50 transition-colors"
+        className="flex items-center gap-1.5 px-2.5 py-[7px] bg-white border border-[#E5E7EB] rounded-md text-[12px] text-[#374151] hover:bg-[#F9FAFB] transition-colors"
       >
-        <HiOutlineFilter className="text-gray-400" />
+        <HiOutlineFilter className="text-gray-400 text-sm" />
         <span>{selected || "Filter"}</span>
-        <HiOutlineChevronDown className="text-gray-400" />
+        <HiOutlineChevronDown className="text-gray-400 text-xs" />
       </button>
 
       {open && (
-        <div className="absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-lg border border-[#E5E7EB] py-1 z-30 max-h-64 overflow-y-auto">
+        <div className="absolute top-full left-0 mt-1 w-52 bg-white rounded-md shadow-xl border border-[#E5E7EB] py-1 z-30 max-h-64 overflow-y-auto">
           <button
             onClick={() => { onSelect(""); setOpen(false); }}
-            className="w-full text-left px-4 py-2 text-sm text-gray-400 hover:bg-gray-50"
+            className="w-full text-left px-3 py-2 text-[12px] text-gray-400 hover:bg-[#F9FAFB]"
           >
             All
           </button>
@@ -36,8 +36,8 @@ export default function FilterDropdown({ options, onSelect, selected }) {
             <button
               key={opt}
               onClick={() => { onSelect(opt); setOpen(false); }}
-              className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors ${
-                selected === opt ? "text-blue-600 bg-blue-50" : "text-[#374151]"
+              className={`w-full text-left px-3 py-2 text-[12px] hover:bg-[#F9FAFB] transition-colors ${
+                selected === opt ? "text-[#4338CA] bg-[#EEF2FF]" : "text-[#374151]"
               }`}
             >
               {opt}

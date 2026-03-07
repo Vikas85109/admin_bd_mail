@@ -11,6 +11,7 @@ import {
   HiOutlineDatabase,
   HiOutlineUserGroup,
   HiOutlineDocumentText,
+  HiOutlineArrowSmRight,
 } from "react-icons/hi";
 
 const moduleIcons = {
@@ -23,12 +24,12 @@ const moduleIcons = {
 };
 
 const moduleColors = {
-  Users: "bg-blue-100 text-blue-600",
-  Domains: "bg-purple-100 text-purple-600",
-  Security: "bg-red-100 text-red-600",
-  Migration: "bg-cyan-100 text-cyan-600",
-  Groups: "bg-green-100 text-green-600",
-  Settings: "bg-orange-100 text-orange-600",
+  Users: "bg-blue-50 text-blue-600",
+  Domains: "bg-purple-50 text-purple-600",
+  Security: "bg-red-50 text-red-600",
+  Migration: "bg-cyan-50 text-cyan-600",
+  Groups: "bg-green-50 text-green-600",
+  Settings: "bg-amber-50 text-amber-600",
 };
 
 export default function Dashboard() {
@@ -38,42 +39,59 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-[#374151]">Dashboard</h1>
-        <p className="text-sm text-gray-500 mt-1">Welcome back, Admin. Here's your overview.</p>
+      <div className="mb-5">
+        <p className="text-[13px] text-gray-500">Welcome back, Admin. Here's your overview.</p>
       </div>
 
       <DashboardCards />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-6">
-        <div className="lg:col-span-2 bg-white rounded-xl border border-[#E5E7EB] p-5">
-          <h3 className="text-sm font-semibold text-[#374151] mb-4">Email Usage (This Week)</h3>
-          <ResponsiveContainer width="100%" height={280}>
-            <BarChart data={emailUsageData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-              <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#9CA3AF" }} />
-              <YAxis tick={{ fontSize: 12, fill: "#9CA3AF" }} />
-              <Tooltip contentStyle={{ borderRadius: "8px", border: "1px solid #E5E7EB", fontSize: "12px" }} />
-              <Legend wrapperStyle={{ fontSize: "12px" }} />
-              <Bar dataKey="sent" fill="#2563EB" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="received" fill="#93C5FD" radius={[4, 4, 0, 0]} />
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+        {/* Email Usage Chart */}
+        <div className="lg:col-span-2 bg-white rounded-lg border border-[#E5E7EB] p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-[13px] font-semibold text-[#1F2937]">Email Usage (This Week)</h3>
+            <span className="text-[11px] text-gray-400">Last 7 days</span>
+          </div>
+          <ResponsiveContainer width="100%" height={260}>
+            <BarChart data={emailUsageData} barGap={2}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" vertical={false} />
+              <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#9CA3AF" }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fontSize: 11, fill: "#9CA3AF" }} axisLine={false} tickLine={false} />
+              <Tooltip
+                contentStyle={{ borderRadius: "8px", border: "1px solid #E5E7EB", fontSize: "12px", boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)" }}
+                cursor={{ fill: "rgba(99,102,241,0.04)" }}
+              />
+              <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
+              <Bar dataKey="sent" fill="#4338CA" radius={[3, 3, 0, 0]} barSize={20} />
+              <Bar dataKey="received" fill="#A5B4FC" radius={[3, 3, 0, 0]} barSize={20} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-5">
-          <h3 className="text-sm font-semibold text-[#374151] mb-4">Activity Timeline</h3>
-          <div className="space-y-4">
-            {recentActivity.map((log) => {
+        {/* Activity Timeline */}
+        <div className="bg-white rounded-lg border border-[#E5E7EB] p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-[13px] font-semibold text-[#1F2937]">Activity Timeline</h3>
+            <button className="text-[11px] text-[#4338CA] hover:underline flex items-center gap-0.5">
+              View all <HiOutlineArrowSmRight className="text-xs" />
+            </button>
+          </div>
+          <div className="space-y-3">
+            {recentActivity.map((log, idx) => {
               const Icon = moduleIcons[log.module] || HiOutlineDocumentText;
               return (
-                <div key={log.id} className="flex items-start gap-3">
-                  <div className={`p-2 rounded-lg shrink-0 ${moduleColors[log.module] || "bg-gray-100 text-gray-600"}`}>
-                    <Icon className="text-sm" />
+                <div key={log.id} className="flex items-start gap-2.5 group">
+                  <div className="relative flex flex-col items-center">
+                    <div className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 ${moduleColors[log.module] || "bg-gray-50 text-gray-500"}`}>
+                      <Icon className="text-xs" />
+                    </div>
+                    {idx < recentActivity.length - 1 && (
+                      <div className="w-px h-full bg-[#F3F4F6] absolute top-7 left-1/2" />
+                    )}
                   </div>
-                  <div className="min-w-0">
-                    <p className="text-sm text-[#374151] truncate">{log.action}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{log.admin} &middot; {log.datetime}</p>
+                  <div className="min-w-0 pb-2">
+                    <p className="text-[12px] text-[#374151] truncate leading-tight">{log.action}</p>
+                    <p className="text-[10px] text-gray-400 mt-0.5">{log.admin} &middot; {log.datetime}</p>
                   </div>
                 </div>
               );
@@ -82,28 +100,39 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="mt-6 bg-white rounded-xl border border-[#E5E7EB] p-5">
-        <h3 className="text-sm font-semibold text-[#374151] mb-4">Recent Logins</h3>
+      {/* Recent Logins */}
+      <div className="mt-4 bg-white rounded-lg border border-[#E5E7EB]">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#F3F4F6]">
+          <h3 className="text-[13px] font-semibold text-[#1F2937]">Recent Logins</h3>
+          <span className="text-[11px] text-gray-400">{recentLogins.length} entries</span>
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-[#E5E7EB]">
-                <th className="pb-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
-                <th className="pb-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Time</th>
-                <th className="pb-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">IP Address</th>
-                <th className="pb-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Location</th>
+              <tr className="border-b border-[#F3F4F6]">
+                <th className="py-2.5 px-5 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">User</th>
+                <th className="py-2.5 px-5 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Time</th>
+                <th className="py-2.5 px-5 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">IP Address</th>
+                <th className="py-2.5 px-5 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Location</th>
               </tr>
             </thead>
             <tbody>
               {recentLogins.map((login) => (
-                <tr key={login.id} className="border-b border-[#E5E7EB] last:border-0">
-                  <td className="py-3">
-                    <p className="text-sm font-medium text-[#374151]">{login.name}</p>
-                    <p className="text-xs text-gray-400">{login.email}</p>
+                <tr key={login.id} className="border-b border-[#F9FAFB] last:border-0 hover:bg-[#F9FAFB] transition-colors">
+                  <td className="py-2.5 px-5">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 bg-[#EEF2FF] rounded-full flex items-center justify-center text-[10px] font-semibold text-[#4338CA]">
+                        {login.name.split(" ").map(n => n[0]).join("").slice(0,2)}
+                      </div>
+                      <div>
+                        <p className="text-[12px] font-medium text-[#374151]">{login.name}</p>
+                        <p className="text-[10px] text-gray-400">{login.email}</p>
+                      </div>
+                    </div>
                   </td>
-                  <td className="py-3 text-sm text-gray-500">{login.time}</td>
-                  <td className="py-3 text-sm text-gray-500 font-mono">{login.ip}</td>
-                  <td className="py-3 text-sm text-gray-500">{login.location}</td>
+                  <td className="py-2.5 px-5 text-[12px] text-gray-500">{login.time}</td>
+                  <td className="py-2.5 px-5 text-[12px] text-gray-500 font-mono">{login.ip}</td>
+                  <td className="py-2.5 px-5 text-[12px] text-gray-500">{login.location}</td>
                 </tr>
               ))}
             </tbody>

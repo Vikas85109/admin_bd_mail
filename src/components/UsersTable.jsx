@@ -44,7 +44,6 @@ export default function UsersTable() {
   const [addError, setAddError] = useState("");
   const [newUser, setNewUser] = useState({ name: "", email: "", phone: "", location: "", role: "user" });
 
-  // Domain filter
   const domainFilter = filter === "Domains";
   const [selectedDomain, setSelectedDomain] = useState("");
 
@@ -120,29 +119,30 @@ export default function UsersTable() {
 
   return (
     <div>
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+      {/* Toolbar */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => { setShowAddModal(true); setAddError(""); }}
-            className="flex items-center gap-1.5 px-4 py-2 bg-[#2563EB] text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-[7px] bg-[#4338CA] text-white rounded-md text-[12px] font-medium hover:bg-[#3730A3] transition-colors"
           >
-            <HiOutlinePlus /> Add User
+            <HiOutlinePlus className="text-sm" /> Add User
           </button>
-          <button className="flex items-center gap-1.5 px-3 py-2 bg-white border border-[#E5E7EB] rounded-lg text-sm text-[#374151] hover:bg-gray-50 transition-colors">
-            <HiOutlineMail /> Invite Users
+          <button className="flex items-center gap-1.5 px-3 py-[7px] bg-white border border-[#E5E7EB] rounded-md text-[12px] text-[#374151] hover:bg-[#F9FAFB] transition-colors">
+            <HiOutlineMail className="text-sm text-gray-400" /> Invite
           </button>
-          <button className="flex items-center gap-1.5 px-3 py-2 bg-white border border-[#E5E7EB] rounded-lg text-sm text-[#374151] hover:bg-gray-50 transition-colors">
-            <HiOutlineUpload /> Import
+          <button className="flex items-center gap-1.5 px-3 py-[7px] bg-white border border-[#E5E7EB] rounded-md text-[12px] text-[#374151] hover:bg-[#F9FAFB] transition-colors">
+            <HiOutlineUpload className="text-sm text-gray-400" /> Import
           </button>
-          <button className="flex items-center gap-1.5 px-3 py-2 bg-white border border-[#E5E7EB] rounded-lg text-sm text-[#374151] hover:bg-gray-50 transition-colors">
-            <HiOutlineDownload /> Export
+          <button className="flex items-center gap-1.5 px-3 py-[7px] bg-white border border-[#E5E7EB] rounded-md text-[12px] text-[#374151] hover:bg-[#F9FAFB] transition-colors">
+            <HiOutlineDownload className="text-sm text-gray-400" /> Export
           </button>
           {selectedIds.size > 0 && (
             <button
               onClick={handleBulkDelete}
-              className="flex items-center gap-1.5 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600 hover:bg-red-100 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-[7px] bg-red-50 border border-red-200 rounded-md text-[12px] text-red-600 hover:bg-red-100 transition-colors"
             >
-              <HiOutlineTrash /> Bulk Delete ({selectedIds.size})
+              <HiOutlineTrash className="text-sm" /> Delete ({selectedIds.size})
             </button>
           )}
         </div>
@@ -152,7 +152,7 @@ export default function UsersTable() {
             <select
               value={selectedDomain}
               onChange={(e) => { setSelectedDomain(e.target.value); setPage(1); }}
-              className="px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-2.5 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
             >
               <option value="">All Domains</option>
               {domains.map((d) => (
@@ -161,13 +161,13 @@ export default function UsersTable() {
             </select>
           )}
           <div className="relative">
-            <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <HiOutlineSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
             <input
               type="text"
               placeholder="Search users..."
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-              className="pl-9 pr-4 py-2 border border-[#E5E7EB] rounded-lg text-sm w-56 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="pl-8 pr-3 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] w-52 focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
             />
           </div>
         </div>
@@ -175,81 +175,84 @@ export default function UsersTable() {
 
       {/* Add User Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center" onClick={() => setShowAddModal(false)}>
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg mx-4 p-6" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-[#374151]">Add New User</h3>
-              <button onClick={() => setShowAddModal(false)} className="p-1 hover:bg-gray-100 rounded-lg">
-                <HiOutlineX className="text-gray-400" />
+        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center" onClick={() => setShowAddModal(false)}>
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#F3F4F6]">
+              <h3 className="text-[14px] font-semibold text-[#1F2937]">Add New User</h3>
+              <button onClick={() => setShowAddModal(false)} className="p-1 hover:bg-gray-100 rounded">
+                <HiOutlineX className="text-gray-400 text-sm" />
               </button>
             </div>
-            {addError && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600">{addError}</div>
-            )}
-            <div className="space-y-3">
-              <input
-                type="text" placeholder="Full Name *"
-                value={newUser.name} onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <div>
+            <div className="p-5">
+              {addError && (
+                <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-md text-[12px] text-red-600">{addError}</div>
+              )}
+              <div className="space-y-3">
                 <input
-                  type="email" placeholder="Email Address *"
-                  value={newUser.email} onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  type="text" placeholder="Full Name *"
+                  value={newUser.name} onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
+                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
                 />
-                <p className="text-xs text-gray-400 mt-1">
-                  Available domains: {domains.map((d) => d.name).join(", ")}
-                </p>
+                <div>
+                  <input
+                    type="email" placeholder="Email Address *"
+                    value={newUser.email} onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+                  />
+                  <p className="text-[11px] text-gray-400 mt-1">
+                    Available: {domains.map((d) => d.name).join(", ")}
+                  </p>
+                </div>
+                <input
+                  type="text" placeholder="Phone Number"
+                  value={newUser.phone} onChange={(e) => setNewUser({ ...newUser, phone: e.target.value })}
+                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+                />
+                <input
+                  type="text" placeholder="Location"
+                  value={newUser.location} onChange={(e) => setNewUser({ ...newUser, location: e.target.value })}
+                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+                />
+                <select
+                  value={newUser.role} onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
+                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-md text-[13px] focus:outline-none focus:ring-1 focus:ring-[#4338CA]"
+                >
+                  <option value="user">User</option>
+                  <option value="admin">Administrator</option>
+                  <option value="super_admin">Super Administrator</option>
+                  <option value="custom_admin">Custom Administrator</option>
+                </select>
               </div>
-              <input
-                type="text" placeholder="Phone Number"
-                value={newUser.phone} onChange={(e) => setNewUser({ ...newUser, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <input
-                type="text" placeholder="Location"
-                value={newUser.location} onChange={(e) => setNewUser({ ...newUser, location: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <select
-                value={newUser.role} onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                <option value="user">User</option>
-                <option value="admin">Administrator</option>
-                <option value="super_admin">Super Administrator</option>
-                <option value="custom_admin">Custom Administrator</option>
-              </select>
             </div>
-            <div className="flex justify-end gap-2 mt-5">
-              <button onClick={() => setShowAddModal(false)} className="px-4 py-2 bg-gray-100 text-[#374151] rounded-lg text-sm hover:bg-gray-200">Cancel</button>
-              <button onClick={handleAddUser} className="px-4 py-2 bg-[#2563EB] text-white rounded-lg text-sm font-medium hover:bg-blue-700">Add User</button>
+            <div className="flex justify-end gap-2 px-5 py-4 border-t border-[#F3F4F6]">
+              <button onClick={() => setShowAddModal(false)} className="px-4 py-2 bg-gray-100 text-[#374151] rounded-md text-[12px] hover:bg-gray-200">Cancel</button>
+              <button onClick={handleAddUser} className="px-4 py-2 bg-[#4338CA] text-white rounded-md text-[12px] font-medium hover:bg-[#3730A3]">Add User</button>
             </div>
           </div>
         </div>
       )}
 
-      <div className="bg-white rounded-xl border border-[#E5E7EB] overflow-hidden">
+      {/* Table */}
+      <div className="bg-white rounded-lg border border-[#E5E7EB] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-gray-50 border-b border-[#E5E7EB]">
-                <th className="py-3 px-4 text-left">
+              <tr className="bg-[#F9FAFB] border-b border-[#E5E7EB]">
+                <th className="py-2.5 px-4 text-left">
                   <input type="checkbox" checked={paginated.length > 0 && selectedIds.size === paginated.length} onChange={toggleAll} className="rounded border-gray-300" />
                 </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Name & Email</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Last Sign In</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Phone Number</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Location</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Role</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Name & Email</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Last Sign In</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Phone</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Location</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Role</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Status</th>
+                <th className="py-2.5 px-4 text-left text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody>
               {paginated.length === 0 ? (
-                <tr><td colSpan={8} className="py-8 text-center text-sm text-gray-400">No users found</td></tr>
+                <tr><td colSpan={8} className="py-8 text-center text-[12px] text-gray-400">No users found</td></tr>
               ) : (
                 paginated.map((user) => (
                   <UserRow
@@ -267,23 +270,24 @@ export default function UsersTable() {
           </table>
         </div>
 
-        <div className="flex items-center justify-between px-4 py-3 border-t border-[#E5E7EB] bg-gray-50">
-          <p className="text-sm text-gray-500">
+        {/* Pagination */}
+        <div className="flex items-center justify-between px-4 py-2.5 border-t border-[#E5E7EB] bg-[#F9FAFB]">
+          <p className="text-[11px] text-gray-500">
             {filtered.length > 0
-              ? `Showing ${(currentPage - 1) * ITEMS_PER_PAGE + 1}-${Math.min(currentPage * ITEMS_PER_PAGE, filtered.length)} of ${filtered.length} users`
+              ? `Showing ${(currentPage - 1) * ITEMS_PER_PAGE + 1}-${Math.min(currentPage * ITEMS_PER_PAGE, filtered.length)} of ${filtered.length}`
               : "No users"}
           </p>
-          <div className="flex items-center gap-1">
-            <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-1.5 rounded-lg hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
-              <HiOutlineChevronLeft />
+          <div className="flex items-center gap-0.5">
+            <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-1 rounded hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+              <HiOutlineChevronLeft className="text-sm" />
             </button>
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-              <button key={p} onClick={() => setPage(p)} className={`w-8 h-8 rounded-lg text-sm font-medium transition-colors ${currentPage === p ? "bg-[#2563EB] text-white" : "hover:bg-gray-200 text-[#374151]"}`}>
+              <button key={p} onClick={() => setPage(p)} className={`w-7 h-7 rounded text-[11px] font-medium transition-colors ${currentPage === p ? "bg-[#4338CA] text-white" : "hover:bg-gray-200 text-[#374151]"}`}>
                 {p}
               </button>
             ))}
-            <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-1.5 rounded-lg hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
-              <HiOutlineChevronRight />
+            <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-1 rounded hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+              <HiOutlineChevronRight className="text-sm" />
             </button>
           </div>
         </div>

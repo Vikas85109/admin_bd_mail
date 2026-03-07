@@ -41,33 +41,28 @@ export default function Settings() {
 
   return (
     <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-[#374151]">Settings</h1>
-        <p className="text-sm text-gray-500 mt-1">Configure application preferences</p>
-      </div>
-
       {sections.map((section, sIdx) => (
-        <div key={section.title} className="mb-6">
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">{section.title}</h2>
-          <div className="bg-white rounded-xl border border-[#E5E7EB] divide-y divide-[#E5E7EB]">
+        <div key={section.title} className="mb-5">
+          <h2 className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2 px-1">{section.title}</h2>
+          <div className="bg-white rounded-lg border border-[#E5E7EB] divide-y divide-[#F3F4F6]">
             {section.settings.map((setting) => (
-              <div key={setting.id} className="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors">
-                <span className="text-sm font-medium text-[#374151]">{setting.label}</span>
+              <div key={setting.id} className="flex items-center justify-between px-5 py-3.5 hover:bg-[#F9FAFB] transition-colors">
+                <span className="text-[13px] font-medium text-[#374151]">{setting.label}</span>
                 {setting.type === "toggle" ? (
                   <button
                     onClick={() => toggle(sIdx, setting.id)}
-                    className={`relative w-11 h-6 rounded-full transition-colors ${
-                      setting.enabled ? "bg-[#2563EB]" : "bg-gray-300"
+                    className={`relative w-10 h-[22px] rounded-full transition-colors ${
+                      setting.enabled ? "bg-[#4338CA]" : "bg-gray-300"
                     }`}
                   >
                     <span
-                      className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${
-                        setting.enabled ? "translate-x-5" : ""
+                      className={`absolute top-[2px] left-[2px] w-[18px] h-[18px] bg-white rounded-full shadow transition-transform ${
+                        setting.enabled ? "translate-x-[18px]" : ""
                       }`}
                     />
                   </button>
                 ) : (
-                  <span className="text-sm text-gray-500">{setting.value}</span>
+                  <span className="text-[12px] text-gray-500 bg-[#F9FAFB] px-3 py-1 rounded-md">{setting.value}</span>
                 )}
               </div>
             ))}

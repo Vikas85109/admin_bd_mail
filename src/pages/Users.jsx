@@ -7,11 +7,13 @@ export default function Users() {
 
   return (
     <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-[#374151]">Zoho Mail Users</h1>
-        <p className="text-sm text-gray-500 mt-1">
-          {users.length} total users &middot; {activeCount} active
-        </p>
+      <div className="mb-4 flex items-center gap-3">
+        <span className="text-[12px] text-gray-400 bg-white px-2.5 py-1 rounded-md border border-[#E5E7EB]">
+          {users.length} total
+        </span>
+        <span className="text-[12px] text-green-600 bg-green-50 px-2.5 py-1 rounded-md border border-green-200">
+          {activeCount} active
+        </span>
       </div>
       <UsersTable />
     </div>
