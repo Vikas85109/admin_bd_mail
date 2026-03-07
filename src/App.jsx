@@ -14,6 +14,7 @@ import Security from "./pages/Security";
 import Migration from "./pages/Migration";
 import Logs from "./pages/Logs";
 import Reports from "./pages/Reports";
+import Servers from "./pages/Servers";
 import Settings from "./pages/Settings";
 
 export default function App() {
@@ -39,6 +40,7 @@ export default function App() {
               <Route path="/groups" element={<Groups />} />
               <Route path="/mail-settings" element={<MailSettings />} />
               <Route path="/security" element={<Security />} />
+              <Route path="/servers" element={<Servers />} />
               <Route path="/migration" element={<Migration />} />
               <Route path="/logs" element={<Logs />} />
               <Route path="/reports" element={<Reports />} />

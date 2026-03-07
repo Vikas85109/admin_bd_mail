@@ -8,12 +8,14 @@ import {
   HiOutlineUserGroup,
   HiOutlineCog,
   HiOutlineShieldCheck,
+  HiOutlineServer,
   HiOutlineDatabase,
   HiOutlineDocumentText,
   HiOutlineChartBar,
   HiOutlineAdjustments,
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
+  HiOutlineMail,
 } from "react-icons/hi";
 
 const sections = [
@@ -26,16 +28,17 @@ const sections = [
   {
     title: "EMAIL ADMIN",
     items: [
+      { label: "Emails", icon: HiOutlineMail, path: "/mail-settings" },
       { label: "Domains", icon: HiOutlineGlobe, path: "/domains", badge: "domains" },
       { label: "Users", icon: HiOutlineUsers, path: "/users", badge: "users" },
       { label: "Groups", icon: HiOutlineUserGroup, path: "/groups", badge: "groups" },
-      { label: "Mail Settings", icon: HiOutlineCog, path: "/mail-settings" },
     ],
   },
   {
-    title: "SECURITY",
+    title: "INFRASTRUCTURE",
     items: [
-      { label: "Security & Compliance", icon: HiOutlineShieldCheck, path: "/security" },
+      { label: "Servers", icon: HiOutlineServer, path: "/servers", badge: "servers" },
+      { label: "Security", icon: HiOutlineShieldCheck, path: "/security" },
       { label: "Data Migration", icon: HiOutlineDatabase, path: "/migration" },
     ],
   },
@@ -56,6 +59,7 @@ export default function Sidebar() {
   const users = useStore((s) => s.users);
   const domains = useStore((s) => s.domains);
   const groups = useStore((s) => s.groups);
+  const servers = useStore((s) => s.servers);
 
   const dark = sidebarMode === "dark";
 
@@ -63,6 +67,7 @@ export default function Sidebar() {
     users: users.length,
     domains: domains.length,
     groups: groups.length,
+    servers: servers.length,
   };
 
   return (

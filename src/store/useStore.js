@@ -55,6 +55,12 @@ const initialSecurityFeatures = [
   { id: "suspicious_detection", title: "Suspicious Login Detection", description: "AI-powered detection for unusual login patterns and locations", enabled: true, icon: "exclamation" },
 ];
 
+// Initial servers (cPanel)
+const initialServers = [
+  { id: 1, nickname: "cpanel1", username: "gkipvbry", hostDomain: "https://kindle.herosite.pro:2083", token: "" },
+  { id: 2, nickname: "cpanel2", username: "usjivzmg", hostDomain: "https://nexus.herosite.pro:2083", token: "" },
+];
+
 // Initial migrations
 const initialMigrations = [
   { id: 1, title: "IMAP Migration", description: "Migrate emails from any IMAP-compatible email server", icon: "server", color: "text-blue-600 bg-blue-100", status: "completed", progress: 100 },
@@ -309,6 +315,31 @@ const useStore = create((set, get) => ({
       "Security",
       `Toggled ${feature?.title}`
     );
+  },
+
+  // ─── SERVERS ───────────────────────────────────────
+  servers: initialServers,
+
+  addServer: (serverData) => {
+    const newServer = {
+      ...serverData,
+      id: Date.now(),
+    };
+    set((s) => ({ servers: [...s.servers, newServer] }));
+    get().addLog("Added Server", "Servers", `Added server ${newServer.nickname}`);
+  },
+
+  updateServer: (id, updates) => {
+    set((s) => ({
+      servers: s.servers.map((sv) => (sv.id === id ? { ...sv, ...updates } : sv)),
+    }));
+    get().addLog("Updated Server", "Servers", `Updated server ID ${id}`);
+  },
+
+  deleteServer: (id) => {
+    const server = get().servers.find((sv) => sv.id === id);
+    set((s) => ({ servers: s.servers.filter((sv) => sv.id !== id) }));
+    get().addLog("Deleted Server", "Servers", `Deleted server ${server?.nickname}`);
   },
 
   // ─── MIGRATIONS ──────────────────────────────────

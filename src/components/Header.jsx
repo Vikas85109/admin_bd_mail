@@ -22,6 +22,7 @@ const pageTitles = {
   "/groups": "Groups",
   "/mail-settings": "Mail Settings",
   "/security": "Security & Compliance",
+  "/servers": "Servers",
   "/migration": "Data Migration",
   "/logs": "Logs",
   "/reports": "Reports",
