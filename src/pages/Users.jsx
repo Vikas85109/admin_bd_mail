@@ -1,7 +1,8 @@
 import UsersTable from "../components/UsersTable";
-import { users } from "../mock/users";
+import useStore from "../store/useStore";
 
 export default function Users() {
+  const users = useStore((s) => s.users);
   const activeCount = users.filter((u) => u.status === "active").length;
 
   return (

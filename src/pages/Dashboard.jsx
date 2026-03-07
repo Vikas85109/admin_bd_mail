@@ -1,5 +1,6 @@
 import DashboardCards from "../components/DashboardCards";
-import { activityTimeline, recentLogins, emailUsageData } from "../mock/logs";
+import useStore from "../store/useStore";
+import { emailUsageData } from "../mock/logs";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
@@ -9,25 +10,32 @@ import {
   HiOutlineShieldCheck,
   HiOutlineDatabase,
   HiOutlineUserGroup,
+  HiOutlineDocumentText,
 } from "react-icons/hi";
 
-const typeIcons = {
-  user: HiOutlineUser,
-  domain: HiOutlineGlobe,
-  security: HiOutlineShieldCheck,
-  migration: HiOutlineDatabase,
-  group: HiOutlineUserGroup,
+const moduleIcons = {
+  Users: HiOutlineUser,
+  Domains: HiOutlineGlobe,
+  Security: HiOutlineShieldCheck,
+  Migration: HiOutlineDatabase,
+  Groups: HiOutlineUserGroup,
+  Settings: HiOutlineDocumentText,
 };
 
-const typeColors = {
-  user: "bg-blue-100 text-blue-600",
-  domain: "bg-purple-100 text-purple-600",
-  security: "bg-red-100 text-red-600",
-  migration: "bg-cyan-100 text-cyan-600",
-  group: "bg-green-100 text-green-600",
+const moduleColors = {
+  Users: "bg-blue-100 text-blue-600",
+  Domains: "bg-purple-100 text-purple-600",
+  Security: "bg-red-100 text-red-600",
+  Migration: "bg-cyan-100 text-cyan-600",
+  Groups: "bg-green-100 text-green-600",
+  Settings: "bg-orange-100 text-orange-600",
 };
 
 export default function Dashboard() {
+  const logs = useStore((s) => s.logs);
+  const recentLogins = useStore((s) => s.recentLogins);
+  const recentActivity = logs.slice(0, 8);
+
   return (
     <div>
       <div className="mb-6">
@@ -38,7 +46,6 @@ export default function Dashboard() {
       <DashboardCards />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-6">
-        {/* Email Usage Chart */}
         <div className="lg:col-span-2 bg-white rounded-xl border border-[#E5E7EB] p-5">
           <h3 className="text-sm font-semibold text-[#374151] mb-4">Email Usage (This Week)</h3>
           <ResponsiveContainer width="100%" height={280}>
@@ -46,13 +53,7 @@ export default function Dashboard() {
               <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
               <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#9CA3AF" }} />
               <YAxis tick={{ fontSize: 12, fill: "#9CA3AF" }} />
-              <Tooltip
-                contentStyle={{
-                  borderRadius: "8px",
-                  border: "1px solid #E5E7EB",
-                  fontSize: "12px",
-                }}
-              />
+              <Tooltip contentStyle={{ borderRadius: "8px", border: "1px solid #E5E7EB", fontSize: "12px" }} />
               <Legend wrapperStyle={{ fontSize: "12px" }} />
               <Bar dataKey="sent" fill="#2563EB" radius={[4, 4, 0, 0]} />
               <Bar dataKey="received" fill="#93C5FD" radius={[4, 4, 0, 0]} />
@@ -60,20 +61,19 @@ export default function Dashboard() {
           </ResponsiveContainer>
         </div>
 
-        {/* Activity Timeline */}
         <div className="bg-white rounded-xl border border-[#E5E7EB] p-5">
           <h3 className="text-sm font-semibold text-[#374151] mb-4">Activity Timeline</h3>
           <div className="space-y-4">
-            {activityTimeline.map((item) => {
-              const Icon = typeIcons[item.type] || HiOutlineUser;
+            {recentActivity.map((log) => {
+              const Icon = moduleIcons[log.module] || HiOutlineDocumentText;
               return (
-                <div key={item.id} className="flex items-start gap-3">
-                  <div className={`p-2 rounded-lg flex-shrink-0 ${typeColors[item.type] || "bg-gray-100 text-gray-600"}`}>
+                <div key={log.id} className="flex items-start gap-3">
+                  <div className={`p-2 rounded-lg shrink-0 ${moduleColors[log.module] || "bg-gray-100 text-gray-600"}`}>
                     <Icon className="text-sm" />
                   </div>
-                  <div>
-                    <p className="text-sm text-[#374151]">{item.action}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{item.time}</p>
+                  <div className="min-w-0">
+                    <p className="text-sm text-[#374151] truncate">{log.action}</p>
+                    <p className="text-xs text-gray-400 mt-0.5">{log.admin} &middot; {log.datetime}</p>
                   </div>
                 </div>
               );
@@ -82,7 +82,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Recent Logins */}
       <div className="mt-6 bg-white rounded-xl border border-[#E5E7EB] p-5">
         <h3 className="text-sm font-semibold text-[#374151] mb-4">Recent Logins</h3>
         <div className="overflow-x-auto">

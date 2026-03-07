@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import useStore from "../store/useStore";
 import {
   HiOutlineViewGrid,
   HiOutlineOfficeBuilding,
@@ -32,7 +32,17 @@ const menuItems = [
 ];
 
 export default function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+  const collapsed = useStore((s) => s.sidebarCollapsed);
+  const toggleSidebar = useStore((s) => s.toggleSidebar);
+  const users = useStore((s) => s.users);
+  const domains = useStore((s) => s.domains);
+  const groups = useStore((s) => s.groups);
+
+  const badgeCounts = {
+    "/users": users.length,
+    "/domains": domains.length,
+    "/groups": groups.length,
+  };
 
   return (
     <aside
@@ -48,7 +58,7 @@ export default function Sidebar() {
           </div>
         )}
         <button
-          onClick={() => setCollapsed(!collapsed)}
+          onClick={toggleSidebar}
           className="p-1.5 rounded-lg hover:bg-gray-700 transition-colors text-gray-400 hover:text-white"
         >
           {collapsed ? <HiOutlineChevronRight /> : <HiOutlineChevronLeft />}
@@ -71,8 +81,13 @@ export default function Sidebar() {
           >
             <item.icon className="text-xl flex-shrink-0" />
             {!collapsed && (
-              <span className="text-sm font-medium whitespace-nowrap">
+              <span className="text-sm font-medium whitespace-nowrap flex-1">
                 {item.label}
+              </span>
+            )}
+            {!collapsed && badgeCounts[item.path] !== undefined && (
+              <span className="text-xs bg-gray-700 text-gray-300 px-1.5 py-0.5 rounded-md">
+                {badgeCounts[item.path]}
               </span>
             )}
           </NavLink>

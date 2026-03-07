@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
-import { users, filterOptions } from "../mock/users";
+import useStore from "../store/useStore";
+import { filterOptions } from "../mock/users";
 import UserRow from "./UserRow";
 import FilterDropdown from "./FilterDropdown";
 import {
@@ -11,6 +12,7 @@ import {
   HiOutlineSearch,
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
+  HiOutlineX,
 } from "react-icons/hi";
 
 const ITEMS_PER_PAGE = 8;
@@ -26,14 +28,31 @@ const filterMap = {
 };
 
 export default function UsersTable() {
+  const users = useStore((s) => s.users);
+  const domains = useStore((s) => s.domains);
+  const addUser = useStore((s) => s.addUser);
+  const deleteUser = useStore((s) => s.deleteUser);
+  const bulkDeleteUsers = useStore((s) => s.bulkDeleteUsers);
+  const blockUser = useStore((s) => s.blockUser);
+  const activateUser = useStore((s) => s.activateUser);
+
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("");
   const [page, setPage] = useState(1);
   const [selectedIds, setSelectedIds] = useState(new Set());
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [addError, setAddError] = useState("");
+  const [newUser, setNewUser] = useState({ name: "", email: "", phone: "", location: "", role: "user" });
+
+  // Domain filter
+  const domainFilter = filter === "Domains";
+  const [selectedDomain, setSelectedDomain] = useState("");
 
   const filtered = useMemo(() => {
     let result = users;
-    if (filter && filterMap[filter]) {
+    if (domainFilter && selectedDomain) {
+      result = result.filter((u) => u.email.endsWith(`@${selectedDomain}`));
+    } else if (filter && filterMap[filter]) {
       result = result.filter(filterMap[filter]);
     }
     if (search) {
@@ -46,10 +65,11 @@ export default function UsersTable() {
       );
     }
     return result;
-  }, [search, filter]);
+  }, [users, search, filter, domainFilter, selectedDomain]);
 
-  const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
-  const paginated = filtered.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+  const currentPage = Math.min(page, totalPages);
+  const paginated = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
   const toggleSelect = (id) => {
     setSelectedIds((prev) => {
@@ -67,11 +87,45 @@ export default function UsersTable() {
     }
   };
 
+  const handleAddUser = () => {
+    if (!newUser.name.trim() || !newUser.email.trim()) {
+      setAddError("Name and email are required");
+      return;
+    }
+    const domain = newUser.email.split("@")[1];
+    if (!domain || !domains.some((d) => d.name === domain)) {
+      setAddError(`Domain "${domain || ""}" not found. Add the domain first.`);
+      return;
+    }
+    if (users.some((u) => u.email === newUser.email)) {
+      setAddError("A user with this email already exists");
+      return;
+    }
+    addUser(newUser);
+    setNewUser({ name: "", email: "", phone: "", location: "", role: "user" });
+    setShowAddModal(false);
+    setAddError("");
+  };
+
+  const handleBulkDelete = () => {
+    bulkDeleteUsers([...selectedIds]);
+    setSelectedIds(new Set());
+  };
+
+  const handleFilterSelect = (f) => {
+    setFilter(f);
+    setSelectedDomain("");
+    setPage(1);
+  };
+
   return (
     <div>
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div className="flex flex-wrap items-center gap-2">
-          <button className="flex items-center gap-1.5 px-4 py-2 bg-[#2563EB] text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+          <button
+            onClick={() => { setShowAddModal(true); setAddError(""); }}
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#2563EB] text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+          >
             <HiOutlinePlus /> Add User
           </button>
           <button className="flex items-center gap-1.5 px-3 py-2 bg-white border border-[#E5E7EB] rounded-lg text-sm text-[#374151] hover:bg-gray-50 transition-colors">
@@ -84,13 +138,28 @@ export default function UsersTable() {
             <HiOutlineDownload /> Export
           </button>
           {selectedIds.size > 0 && (
-            <button className="flex items-center gap-1.5 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600 hover:bg-red-100 transition-colors">
+            <button
+              onClick={handleBulkDelete}
+              className="flex items-center gap-1.5 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600 hover:bg-red-100 transition-colors"
+            >
               <HiOutlineTrash /> Bulk Delete ({selectedIds.size})
             </button>
           )}
         </div>
         <div className="flex items-center gap-2">
-          <FilterDropdown options={filterOptions} selected={filter} onSelect={(f) => { setFilter(f); setPage(1); }} />
+          <FilterDropdown options={filterOptions} selected={filter} onSelect={handleFilterSelect} />
+          {domainFilter && (
+            <select
+              value={selectedDomain}
+              onChange={(e) => { setSelectedDomain(e.target.value); setPage(1); }}
+              className="px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="">All Domains</option>
+              {domains.map((d) => (
+                <option key={d.id} value={d.name}>{d.name}</option>
+              ))}
+            </select>
+          )}
           <div className="relative">
             <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
@@ -104,18 +173,70 @@ export default function UsersTable() {
         </div>
       </div>
 
+      {/* Add User Modal */}
+      {showAddModal && (
+        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center" onClick={() => setShowAddModal(false)}>
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg mx-4 p-6" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-[#374151]">Add New User</h3>
+              <button onClick={() => setShowAddModal(false)} className="p-1 hover:bg-gray-100 rounded-lg">
+                <HiOutlineX className="text-gray-400" />
+              </button>
+            </div>
+            {addError && (
+              <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600">{addError}</div>
+            )}
+            <div className="space-y-3">
+              <input
+                type="text" placeholder="Full Name *"
+                value={newUser.name} onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
+                className="w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <div>
+                <input
+                  type="email" placeholder="Email Address *"
+                  value={newUser.email} onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
+                  className="w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <p className="text-xs text-gray-400 mt-1">
+                  Available domains: {domains.map((d) => d.name).join(", ")}
+                </p>
+              </div>
+              <input
+                type="text" placeholder="Phone Number"
+                value={newUser.phone} onChange={(e) => setNewUser({ ...newUser, phone: e.target.value })}
+                className="w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <input
+                type="text" placeholder="Location"
+                value={newUser.location} onChange={(e) => setNewUser({ ...newUser, location: e.target.value })}
+                className="w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <select
+                value={newUser.role} onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
+                className="w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="user">User</option>
+                <option value="admin">Administrator</option>
+                <option value="super_admin">Super Administrator</option>
+                <option value="custom_admin">Custom Administrator</option>
+              </select>
+            </div>
+            <div className="flex justify-end gap-2 mt-5">
+              <button onClick={() => setShowAddModal(false)} className="px-4 py-2 bg-gray-100 text-[#374151] rounded-lg text-sm hover:bg-gray-200">Cancel</button>
+              <button onClick={handleAddUser} className="px-4 py-2 bg-[#2563EB] text-white rounded-lg text-sm font-medium hover:bg-blue-700">Add User</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="bg-white rounded-xl border border-[#E5E7EB] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="bg-gray-50 border-b border-[#E5E7EB]">
                 <th className="py-3 px-4 text-left">
-                  <input
-                    type="checkbox"
-                    checked={paginated.length > 0 && selectedIds.size === paginated.length}
-                    onChange={toggleAll}
-                    className="rounded border-gray-300"
-                  />
+                  <input type="checkbox" checked={paginated.length > 0 && selectedIds.size === paginated.length} onChange={toggleAll} className="rounded border-gray-300" />
                 </th>
                 <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Name & Email</th>
                 <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Last Sign In</th>
@@ -123,49 +244,45 @@ export default function UsersTable() {
                 <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Location</th>
                 <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Role</th>
                 <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody>
-              {paginated.map((user) => (
-                <UserRow
-                  key={user.id}
-                  user={user}
-                  selected={selectedIds.has(user.id)}
-                  onSelect={toggleSelect}
-                />
-              ))}
+              {paginated.length === 0 ? (
+                <tr><td colSpan={8} className="py-8 text-center text-sm text-gray-400">No users found</td></tr>
+              ) : (
+                paginated.map((user) => (
+                  <UserRow
+                    key={user.id}
+                    user={user}
+                    selected={selectedIds.has(user.id)}
+                    onSelect={toggleSelect}
+                    onDelete={deleteUser}
+                    onBlock={blockUser}
+                    onActivate={activateUser}
+                  />
+                ))
+              )}
             </tbody>
           </table>
         </div>
 
         <div className="flex items-center justify-between px-4 py-3 border-t border-[#E5E7EB] bg-gray-50">
           <p className="text-sm text-gray-500">
-            Showing {(page - 1) * ITEMS_PER_PAGE + 1}-{Math.min(page * ITEMS_PER_PAGE, filtered.length)} of {filtered.length} users
+            {filtered.length > 0
+              ? `Showing ${(currentPage - 1) * ITEMS_PER_PAGE + 1}-${Math.min(currentPage * ITEMS_PER_PAGE, filtered.length)} of ${filtered.length} users`
+              : "No users"}
           </p>
           <div className="flex items-center gap-1">
-            <button
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page === 1}
-              className="p-1.5 rounded-lg hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            >
+            <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-1.5 rounded-lg hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
               <HiOutlineChevronLeft />
             </button>
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-              <button
-                key={p}
-                onClick={() => setPage(p)}
-                className={`w-8 h-8 rounded-lg text-sm font-medium transition-colors ${
-                  page === p ? "bg-[#2563EB] text-white" : "hover:bg-gray-200 text-[#374151]"
-                }`}
-              >
+              <button key={p} onClick={() => setPage(p)} className={`w-8 h-8 rounded-lg text-sm font-medium transition-colors ${currentPage === p ? "bg-[#2563EB] text-white" : "hover:bg-gray-200 text-[#374151]"}`}>
                 {p}
               </button>
             ))}
-            <button
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page === totalPages}
-              className="p-1.5 rounded-lg hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            >
+            <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="p-1.5 rounded-lg hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
               <HiOutlineChevronRight />
             </button>
           </div>

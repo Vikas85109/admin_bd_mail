@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import useStore from "./store/useStore";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import Dashboard from "./pages/Dashboard";
@@ -14,11 +15,13 @@ import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 
 export default function App() {
+  const collapsed = useStore((s) => s.sidebarCollapsed);
+
   return (
     <Router>
       <div className="flex min-h-screen bg-[#F8FAFC]">
         <Sidebar />
-        <div className="flex-1 ml-60">
+        <div className={`flex-1 transition-all duration-300 ${collapsed ? "ml-16" : "ml-60"}`}>
           <Header />
           <main className="p-6">
             <Routes>

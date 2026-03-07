@@ -1,23 +1,9 @@
-import { useState } from "react";
-
-const initialSettings = [
-  { id: 1, category: "Storage", label: "Mailbox Storage Limit", description: "Set maximum storage per user mailbox", value: "5 GB", type: "text" },
-  { id: 2, category: "Storage", label: "Email Retention Policy", description: "Auto-delete emails older than specified period", value: "365 days", type: "text" },
-  { id: 3, category: "Storage", label: "Attachment Size Limit", description: "Maximum attachment size for outgoing emails", value: "25 MB", type: "text" },
-  { id: 4, category: "Protocols", label: "IMAP Access", description: "Allow users to access emails via IMAP clients", enabled: true, type: "toggle" },
-  { id: 5, category: "Protocols", label: "POP Access", description: "Allow users to access emails via POP3 clients", enabled: false, type: "toggle" },
-  { id: 6, category: "Protocols", label: "SMTP Relay", description: "Enable SMTP relay for sending emails from external apps", enabled: true, type: "toggle" },
-  { id: 7, category: "Features", label: "Email Forwarding", description: "Allow users to set up email forwarding rules", enabled: true, type: "toggle" },
-  { id: 8, category: "Features", label: "Auto-Reply", description: "Allow users to set vacation auto-replies", enabled: true, type: "toggle" },
-  { id: 9, category: "Features", label: "Email Aliases", description: "Allow users to create email aliases", enabled: false, type: "toggle" },
-];
+import useStore from "../store/useStore";
 
 export default function MailSettings() {
-  const [settings, setSettings] = useState(initialSettings);
-
-  const toggleSetting = (id) => {
-    setSettings(settings.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s)));
-  };
+  const settings = useStore((s) => s.mailSettings);
+  const toggleMailSetting = useStore((s) => s.toggleMailSetting);
+  const updateMailSettingValue = useStore((s) => s.updateMailSettingValue);
 
   const categories = [...new Set(settings.map((s) => s.category))];
 
@@ -42,21 +28,20 @@ export default function MailSettings() {
                   </div>
                   {setting.type === "toggle" ? (
                     <button
-                      onClick={() => toggleSetting(setting.id)}
+                      onClick={() => toggleMailSetting(setting.id)}
                       className={`relative w-11 h-6 rounded-full transition-colors ${
                         setting.enabled ? "bg-[#2563EB]" : "bg-gray-300"
                       }`}
                     >
-                      <span
-                        className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${
-                          setting.enabled ? "translate-x-5" : ""
-                        }`}
-                      />
+                      <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${setting.enabled ? "translate-x-5" : ""}`} />
                     </button>
                   ) : (
-                    <span className="text-sm font-medium text-[#2563EB] bg-blue-50 px-3 py-1 rounded-lg">
-                      {setting.value}
-                    </span>
+                    <input
+                      type="text"
+                      value={setting.value}
+                      onChange={(e) => updateMailSettingValue(setting.id, e.target.value)}
+                      className="text-sm font-medium text-[#2563EB] bg-blue-50 px-3 py-1 rounded-lg border-0 text-right w-28 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
                   )}
                 </div>
               ))}
