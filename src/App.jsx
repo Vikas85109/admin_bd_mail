@@ -1,0 +1,42 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Sidebar from "./components/Sidebar";
+import Header from "./components/Header";
+import Dashboard from "./pages/Dashboard";
+import Organization from "./pages/Organization";
+import Domains from "./pages/Domains";
+import Users from "./pages/Users";
+import Groups from "./pages/Groups";
+import MailSettings from "./pages/MailSettings";
+import Security from "./pages/Security";
+import Migration from "./pages/Migration";
+import Logs from "./pages/Logs";
+import Reports from "./pages/Reports";
+import Settings from "./pages/Settings";
+
+export default function App() {
+  return (
+    <Router>
+      <div className="flex min-h-screen bg-[#F8FAFC]">
+        <Sidebar />
+        <div className="flex-1 ml-60">
+          <Header />
+          <main className="p-6">
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/organization" element={<Organization />} />
+              <Route path="/domains" element={<Domains />} />
+              <Route path="/users" element={<Users />} />
+              <Route path="/groups" element={<Groups />} />
+              <Route path="/mail-settings" element={<MailSettings />} />
+              <Route path="/security" element={<Security />} />
+              <Route path="/migration" element={<Migration />} />
+              <Route path="/logs" element={<Logs />} />
+              <Route path="/reports" element={<Reports />} />
+              <Route path="/settings" element={<Settings />} />
+            </Routes>
+          </main>
+        </div>
+      </div>
+    </Router>
+  );
+}
