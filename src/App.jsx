@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import useStore from "./store/useStore";
+import { applyTheme } from "./theme/presets";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import Dashboard from "./pages/Dashboard";
@@ -16,6 +18,11 @@ import Settings from "./pages/Settings";
 
 export default function App() {
   const collapsed = useStore((s) => s.sidebarCollapsed);
+  const themeColor = useStore((s) => s.themeColor);
+
+  useEffect(() => {
+    applyTheme(themeColor);
+  }, [themeColor]);
 
   return (
     <Router>

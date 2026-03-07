@@ -65,7 +65,7 @@ export default function Security() {
                 </div>
                 <button
                   onClick={() => toggleSecurityFeature(feature.id)}
-                  className={`relative w-10 h-[22px] rounded-full transition-colors shrink-0 ml-3 ${feature.enabled ? "bg-[#D4941A]" : "bg-gray-300"}`}
+                  className={`relative w-10 h-[22px] rounded-full transition-colors shrink-0 ml-3 ${feature.enabled ? "bg-[var(--theme-primary)]" : "bg-gray-300"}`}
                 >
                   <span className={`absolute top-[2px] left-[2px] w-[18px] h-[18px] bg-white rounded-full shadow transition-transform ${feature.enabled ? "translate-x-[18px]" : ""}`} />
                 </button>

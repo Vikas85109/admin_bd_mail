@@ -1,5 +1,6 @@
 import DashboardCards from "../components/DashboardCards";
 import useStore from "../store/useStore";
+import { themePresets } from "../theme/presets";
 import { emailUsageData } from "../mock/logs";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -35,6 +36,8 @@ const moduleColors = {
 export default function Dashboard() {
   const logs = useStore((s) => s.logs);
   const recentLogins = useStore((s) => s.recentLogins);
+  const themeColor = useStore((s) => s.themeColor);
+  const colors = themePresets[themeColor] || themePresets.gold;
   const recentActivity = logs.slice(0, 8);
 
   return (
@@ -62,8 +65,8 @@ export default function Dashboard() {
                 cursor={{ fill: "rgba(99,102,241,0.04)" }}
               />
               <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
-              <Bar dataKey="sent" fill="#D4941A" radius={[3, 3, 0, 0]} barSize={20} />
-              <Bar dataKey="received" fill="#FCD34D" radius={[3, 3, 0, 0]} barSize={20} />
+              <Bar dataKey="sent" fill={colors.primary} radius={[3, 3, 0, 0]} barSize={20} />
+              <Bar dataKey="received" fill={colors.secondary} radius={[3, 3, 0, 0]} barSize={20} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -72,7 +75,7 @@ export default function Dashboard() {
         <div className="bg-white rounded-lg border border-[#E5E7EB] p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-[13px] font-semibold text-[#1F2937]">Activity Timeline</h3>
-            <button className="text-[11px] text-[#D4941A] hover:underline flex items-center gap-0.5">
+            <button className="text-[11px] text-[var(--theme-primary)] hover:underline flex items-center gap-0.5">
               View all <HiOutlineArrowSmRight className="text-xs" />
             </button>
           </div>
@@ -121,7 +124,7 @@ export default function Dashboard() {
                 <tr key={login.id} className="border-b border-[#F9FAFB] last:border-0 hover:bg-[#F9FAFB] transition-colors">
                   <td className="py-2.5 px-5">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 bg-[#FEF3C7] rounded-full flex items-center justify-center text-[10px] font-semibold text-[#D4941A]">
+                      <div className="w-7 h-7 bg-[var(--theme-light)] rounded-full flex items-center justify-center text-[10px] font-semibold text-[var(--theme-primary)]">
                         {login.name.split(" ").map(n => n[0]).join("").slice(0,2)}
                       </div>
                       <div>

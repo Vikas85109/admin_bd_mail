@@ -6,7 +6,7 @@ export default function Organization() {
       <div className="bg-white rounded-lg border border-[#E5E7EB]">
         <div className="p-6 border-b border-[#F3F4F6]">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 bg-gradient-to-br from-[#D4941A] to-[#E5A623] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-sm">
+            <div className="w-14 h-14 bg-gradient-to-br from-[var(--theme-primary)] to-[var(--theme-lighter)] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-sm">
               BD
             </div>
             <div>

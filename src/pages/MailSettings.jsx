@@ -25,7 +25,7 @@ export default function MailSettings() {
                     <button
                       onClick={() => toggleMailSetting(setting.id)}
                       className={`relative w-10 h-[22px] rounded-full transition-colors shrink-0 ml-4 ${
-                        setting.enabled ? "bg-[#D4941A]" : "bg-gray-300"
+                        setting.enabled ? "bg-[var(--theme-primary)]" : "bg-gray-300"
                       }`}
                     >
                       <span className={`absolute top-[2px] left-[2px] w-[18px] h-[18px] bg-white rounded-full shadow transition-transform ${setting.enabled ? "translate-x-[18px]" : ""}`} />
@@ -35,7 +35,7 @@ export default function MailSettings() {
                       type="text"
                       value={setting.value}
                       onChange={(e) => updateMailSettingValue(setting.id, e.target.value)}
-                      className="text-[12px] font-medium text-[#D4941A] bg-[#FEF3C7] px-3 py-1.5 rounded-md border border-[#FEF3C7] text-right w-28 focus:outline-none focus:ring-1 focus:ring-[#D4941A] shrink-0 ml-4"
+                      className="text-[12px] font-medium text-[var(--theme-primary)] bg-[var(--theme-light)] px-3 py-1.5 rounded-md border border-[var(--theme-light)] text-right w-28 focus:outline-none focus:ring-1 focus:ring-[var(--theme-primary)] shrink-0 ml-4"
                     />
                   )}
                 </div>

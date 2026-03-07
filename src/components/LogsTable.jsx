@@ -38,7 +38,7 @@ export default function LogsTable() {
           <select
             value={moduleFilter}
             onChange={(e) => setModuleFilter(e.target.value)}
-            className="px-2.5 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] focus:outline-none focus:ring-1 focus:ring-[#D4941A]"
+            className="px-2.5 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] focus:outline-none focus:ring-1 focus:ring-[var(--theme-primary)]"
           >
             <option value="">All Modules</option>
             {allModules.map((m) => (
@@ -52,7 +52,7 @@ export default function LogsTable() {
               placeholder="Search logs..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-8 pr-3 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] w-56 focus:outline-none focus:ring-1 focus:ring-[#D4941A]"
+              className="pl-8 pr-3 py-[7px] border border-[#E5E7EB] rounded-md text-[12px] w-56 focus:outline-none focus:ring-1 focus:ring-[var(--theme-primary)]"
             />
           </div>
         </div>

@@ -24,7 +24,7 @@ const statusStyles = {
 
 const progressColors = {
   pending: "bg-gray-300",
-  running: "bg-[#D4941A]",
+  running: "bg-[var(--theme-primary)]",
   completed: "bg-green-500",
   failed: "bg-red-500",
 };
@@ -86,7 +86,7 @@ export default function Migration() {
 
                   <div className="mt-3 flex items-center gap-2">
                     {migration.status === "pending" && (
-                      <button onClick={() => startMigration(migration.id)} className="flex items-center gap-1 px-3 py-1.5 bg-[#D4941A] text-white rounded-md text-[11px] font-medium hover:bg-[#B87D15] transition-colors">
+                      <button onClick={() => startMigration(migration.id)} className="flex items-center gap-1 px-3 py-1.5 bg-[var(--theme-primary)] text-white rounded-md text-[11px] font-medium hover:bg-[var(--theme-hover)] transition-colors">
                         <HiOutlinePlay className="text-xs" /> Start
                       </button>
                     )}

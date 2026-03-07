@@ -1,6 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
+:root {
+  --theme-primary: #D4941A;
+  --theme-hover: #B87D15;
+  --theme-light: #FEF3C7;
+  --theme-lighter: #E5A623;
+  --theme-accent: #FDE68A;
+  --theme-secondary: #FCD34D;
+}
+
 body {
   margin: 0;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;

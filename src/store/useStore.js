@@ -68,6 +68,19 @@ const useStore = create((set, get) => ({
   sidebarCollapsed: false,
   toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
 
+  // ─── THEME ────────────────────────────────────────
+  themeColor: localStorage.getItem("themeColor") || "gold",
+  sidebarMode: localStorage.getItem("sidebarMode") || "light",
+
+  setThemeColor: (color) => {
+    localStorage.setItem("themeColor", color);
+    set({ themeColor: color });
+  },
+  setSidebarMode: (mode) => {
+    localStorage.setItem("sidebarMode", mode);
+    set({ sidebarMode: mode });
+  },
+
   // ─── USERS ───────────────────────────────────────
   users: initialUsers,
 
